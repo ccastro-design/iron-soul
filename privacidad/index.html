@@ -1,35 +1,128 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de privacidad — IRON SOUL: Tower Defense</title>
-<meta name="description" content="Política de privacidad del juego para Android IRON SOUL: Tower Defense. Privacy policy of the Android game IRON SOUL: Tower Defense.">
+<title>Privacy Policy — IRON SOUL: Tower Defense</title>
+<meta name="description" content="Privacy policy of the Android game IRON SOUL: Tower Defense. Política de privacidad del juego para Android IRON SOUL: Tower Defense.">
+<link rel="icon" href="../imagenes/icono.png">
 <style>
+@font-face{font-family:Rotulos;src:url(../letra.ttf);font-display:swap}
 :root{color-scheme:light dark;--bg:#fff;--ink:#16181b;--suave:#5b6470;--linea:#d9dde2;--azul:#1f5fd1}
 @media(prefers-color-scheme:dark){:root{--bg:#121417;--ink:#e8ecf0;--suave:#9aa6b2;--linea:#2c333b;--azul:#6ea2ff}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+header{position:sticky;z-index:1;top:0;background:linear-gradient(#1c2530,#0c1016 70%,#080b0f);border-bottom:1px solid #3a4654}
+header>div{max-width:760px;margin:0 auto;padding:8px 20px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.marca{padding:8px 0;color:#f3ead9;font:24px/1 Rotulos,Impact,sans-serif;letter-spacing:.05em;text-decoration:none}
+html[data-idioma=en] [data-de=es],html[data-idioma=es] [data-de=en]{display:none}
+html[data-idioma] [data-de]{scroll-margin-top:200vh}
+.idiomas{display:flex;gap:4px}
+.idiomas a{padding:10px 12px;color:#f3ead9;text-decoration:none;border-bottom:3px solid transparent}
+.idiomas a:hover{border-color:#5b6b7c}
+.idiomas a[aria-current]{border-color:#2f8bff}
 main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+html:not([data-idioma]) #es{margin-top:56px;padding-top:56px;border-top:1px solid var(--linea)}
 h1{font-size:30px;line-height:1.2;margin:0 0 8px}
 h2{font-size:21px;margin:36px 0 8px}
-hr{border:0;border-top:1px solid var(--linea);margin:56px 0}
 a{color:var(--azul)}
 ul{padding-left:22px}
 li{margin:4px 0}
-.tabla{overflow-x:auto}
+.tabla{overflow-x:auto;margin:16px 0}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border:1px solid var(--linea);padding:8px 10px;text-align:left;vertical-align:top}
 th{background:color-mix(in srgb,var(--linea) 40%,transparent)}
 code{font-size:.9em}
 </style>
+<script>
+{
+  const raiz = document.documentElement, titulos = {"en":"Privacy Policy — IRON SOUL: Tower Defense","es":"Política de privacidad — IRON SOUL: Tower Defense"}, anclas = {"en":["privacy-policy--iron-soul-tower-defense","in-short","what-the-game-stores-on-your-device","google-play-games","what-goes-through-google-play","permissions","what-the-developer-holds","security","how-long-data-is-kept-and-how-to-delete-it","children","your-rights","changes","contact"],"es":["política-de-privacidad--iron-soul-tower-defense","en-resumen","qué-guarda-el-juego-en-tu-dispositivo","google-play-juegos","lo-que-pasa-por-google-play","permisos","lo-que-tiene-el-desarrollador","seguridad","cuánto-tiempo-se-conservan-los-datos-y-cómo-se-borran","menores","tus-derechos","cambios","contacto"]};
+  const idiomas = Object.keys(titulos);
+  const ancla = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+  const delNavegador = (navigator.languages || [navigator.language || '']).map(l => l.split('-')[0]).find(l => idiomas.includes(l)) || 'en';
+  const poner = i => {
+    raiz.lang = raiz.dataset.idioma = i;
+    document.title = titulos[i];
+    for (const a of document.querySelectorAll('[data-a]')) a.dataset.a === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    // La otra página abre en este idioma. Si es el que saldría solo, su dirección se queda limpia.
+    for (const a of document.querySelectorAll('[data-otra]')) a.hash = i === delNavegador ? '' : i;
+  };
+  const irAlApartado = () => {
+    const n = Math.max(anclas.en.indexOf(ancla()), anclas.es.indexOf(ancla()));
+    if (n >= 0) document.getElementById(anclas[raiz.lang][n]).scrollIntoView();
+  };
+  // Al cambiar se sigue leyendo por el mismo apartado, a la misma altura de la pantalla.
+  const cambiar = i => {
+    const titulares = () => [...document.querySelectorAll('#' + raiz.lang + ' h1,#' + raiz.lang + ' h2')];
+    const n = titulares().filter(t => t.getBoundingClientRect().top < 200).length - 1;
+    const alto = n < 0 ? 0 : titulares()[n].getBoundingClientRect().top;
+    poner(i);
+    if (n >= 0) scrollBy(0, titulares()[n].getBoundingClientRect().top - alto);
+    history.replaceState({ idioma: i }, '', '#' + (n > 0 && anclas[i][n] || i));
+  };
+  poner(idiomas.includes(ancla()) ? ancla() : history.state && history.state.idioma || delNavegador);
+  addEventListener('DOMContentLoaded', () => {
+    poner(raiz.lang);
+    if (!anclas[raiz.lang].includes(ancla())) irAlApartado();
+  });
+  addEventListener('hashchange', () => { if (idiomas.includes(ancla())) poner(ancla()); irAlApartado(); });
+  addEventListener('click', e => {
+    const a = e.target.closest('[data-a]');
+    if (!a) return;
+    e.preventDefault();
+    if (a.dataset.a !== raiz.lang) cambiar(a.dataset.a);
+  });
+}
+</script>
 </head>
 <body>
+<header><div>
+<a class="marca" href="../" data-otra>IRON SOUL</a>
+<nav class="idiomas" aria-label="Language / Idioma"><a href="#en" lang="en" hreflang="en" data-a="en">English</a><a href="#es" lang="es" hreflang="es" data-a="es">Español</a></nav>
+</div></header>
 <main>
+<div id="en" lang="en" data-de="en">
+<h1 id="privacy-policy--iron-soul-tower-defense">Privacy Policy — IRON SOUL: Tower Defense</h1>
+<p><strong>Last updated: 20 December 2026</strong></p>
+<p>This policy applies to the Android game <strong>IRON SOUL: Tower Defense</strong> (&quot;the game&quot;), published on Google Play by <strong>C. Castro</strong> (&quot;the developer&quot;), based in Spain. The developer is the controller of the personal data the developer handles (see &quot;What the developer holds&quot;). Data held by Google Play and Google Play Games is handled by Google under its own privacy policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.</p>
+<h2 id="in-short">In short</h2>
+<ul><li><strong>The game sends no data about you to the developer.</strong> It has no accounts of its own, no advertising, no tracking, no analytics of its own and no servers belonging to the developer. The only data the developer may hold is the order information Google Play provides, your reviews on Google Play and any emails you send.</li><li><strong>Your game is saved on your device.</strong> If you sign in to Google Play Games, your achievements and a copy of your progress are also saved in your Google account, by Google.</li><li><strong>The game does not connect to the internet on its own.</strong> What leaves your device is sent by Google Play services, as explained below.</li></ul>
+<h2 id="what-the-game-stores-on-your-device">What the game stores on your device</h2>
+<ul><li>Your game in progress.</li><li>Your progress: the upgrade tree, what you have unlocked, gold, achievements earned and game statistics such as kills and time played.</li><li>Your settings (language, sound and graphics) and what you have already seen of the tutorial and notices.</li></ul>
+<p>Everything is stored in the game's private storage, which no other app can read. Uninstalling the game, or clearing its data in Android's settings, deletes it.</p>
+<p><strong>Android backup.</strong> If backup with Google is on, Android may include this game data in it and transfer it to a new phone. Google keeps only the latest backup of each device and deletes it on its own when a device stops being used. You can turn it off in your device settings and delete it from Google Drive or Google One.</p>
+<h2 id="google-play-games">Google Play Games</h2>
+<p>You don't need it to play. The game uses it for achievements and to keep a copy of your progress in the cloud. If you have a Play Games profile, Google signs you in automatically when the game opens. If you don't, Google may offer to create one when it opens; you can decline and sign in later from <strong>SETTINGS &gt; MORE &gt; GOOGLE PLAY</strong>. Without signing in, the game works the same and your achievements wait on the device until you sign in.</p>
+<p>While you are signed in:</p>
+<ul><li>The game reads your Play Games <strong>player name</strong> to show it in the settings. It does not store it or send it anywhere.</li><li>The <strong>achievements</strong> you earn are sent to Google Play Games.</li><li>A <strong>copy of your progress</strong> (the game in progress and the progress described above; not the settings) is saved as a Play Games saved game in your Google account, so you can carry on on another device or after reinstalling.</li></ul>
+<p>The Google Play Games library included in the game also sends Google usage and diagnostic data about that service, to keep it running and improve it.</p>
+<p>The developer <strong>does not receive</strong> your email or that copy, and has no access to your account. In the Google Play Console the developer only sees aggregate statistics, such as how many players have earned each achievement.</p>
+<p>You can delete this game's Play Games data in the Google Play Store app (Play Games profile &gt; Privacy &amp; settings) or at <a href="https://play.google.com/games/profile">https://play.google.com/games/profile</a>, under &quot;Delete individual game data&quot;. This deletes your achievements and the cloud copy of your progress; the data on your device stays. If you keep playing while signed in, the game will save your progress there again.</p>
+<h2 id="what-goes-through-google-play">What goes through Google Play</h2>
+<ul><li><strong>Purchase.</strong> The game is bought on Google Play, which handles the payment. The developer never sees your payment details. Google provides the developer with the order information it makes available to developers (for example the order number and date, the price, the country and region, sometimes the city or postal code, and the device model used for the purchase).</li><li><strong>Reviews.</strong> If you write a review on Google Play, the developer sees it in the Console with your public name and technical details (device model, Android and game version) and can reply there.</li><li><strong>Update notice.</strong> The game asks the Google Play Store app on your device whether a new version is available, so it can tell you. To answer, Google Play uses technical data such as the game and device version. If you accept, Google Play downloads and installs it.</li><li><strong>Crashes.</strong> If you have chosen in Android to share usage and diagnostics data with Google, Google may show the developer, in the Google Play Console, the game's crashes and freezes, with technical details (the error trace, game version, device model, Android version and country), but not your name or account. They are used only to fix bugs.</li></ul>
+<h2 id="permissions">Permissions</h2>
+<p>The game <strong>asks for no permission</strong> you would have to grant: no location, contacts, camera, microphone or access to your files. It does not use the advertising ID.</p>
+<h2 id="what-the-developer-holds">What the developer holds</h2>
+<div class="tabla"><table><thead><tr><th>What</th><th>Why, and on what legal basis</th><th>How long</th></tr></thead><tbody><tr><td>Order information provided by Google Play</td><td>Accounting, taxes and refunds (legal obligation and the purchase contract: Art. 6(1)(c) and 6(1)(b) GDPR)</td><td>As long as tax and commercial law require</td></tr><tr><td>Reviews you write on Google Play</td><td>Reading and answering them (legitimate interest in supporting players: Art. 6(1)(f))</td><td>While they remain published on Google Play</td></tr><tr><td>Emails you send</td><td>Answering you (legitimate interest in answering you: Art. 6(1)(f))</td><td>As long as needed to answer you</td></tr></tbody></table></div>
+<p>They are not disclosed to anyone except where required by law (for example, to the Spanish Tax Agency). Emails are stored with Proton (Switzerland, covered by an EU adequacy decision).</p>
+<h2 id="security">Security</h2>
+<p>What the game saves stays in its private storage on your device. What leaves your device is sent by Google Play services over encrypted connections. The developer has no servers or databases holding player data: order information and reviews are only accessed in the Google Play Console, which requires two-step verification, and emails are kept in a Proton mailbox.</p>
+<h2 id="how-long-data-is-kept-and-how-to-delete-it">How long data is kept, and how to delete it</h2>
+<ul><li><strong>On your device:</strong> until you uninstall the game or clear its data (Android settings &gt; Apps &gt; Iron Soul &gt; Storage &gt; Clear data).</li><li><strong>In Google Play Games:</strong> until you delete it (see &quot;Google Play Games&quot;) or delete your Play Games profile.</li><li><strong>In Android backup:</strong> Google keeps only the latest backup of each device and deletes it on its own when the device stops being used; you can also delete it yourself from Google Drive or Google One.</li><li><strong>What the developer holds:</strong> as stated in the table above.</li></ul>
+<h2 id="children">Children</h2>
+<p>The game is not directed at children under 13 and does not ask anyone for their age or personal data.</p>
+<h2 id="your-rights">Your rights</h2>
+<p>You can ask the developer for access to, correction, deletion or portability of any data about you that the developer holds (in practice, the information of an order, a review or an email you have sent), and you can object to or restrict its processing, by writing to the contact address. You can also complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">https://www.aepd.es</a>). Data held by Google is managed with Google, from your account.</p>
+<h2 id="changes">Changes</h2>
+<p>If this policy changes, the new version will be published at this same address with a new date at the top.</p>
+<h2 id="contact">Contact</h2>
+<p>Questions about this policy or your data: <a href="mailto:atrio.homelab.app@proton.me">atrio.homelab.app@proton.me</a></p>
+</div>
+<div id="es" lang="es" data-de="es">
 <h1 id="política-de-privacidad--iron-soul-tower-defense">Política de privacidad — IRON SOUL: Tower Defense</h1>
 <p><strong>Última actualización: 20 de diciembre de 2026</strong></p>
 <p>Esta política se aplica al juego para Android <strong>IRON SOUL: Tower Defense</strong> («el juego»), publicado en Google Play por <strong>C. Castro</strong> («el desarrollador»), en España. El desarrollador es el responsable de los datos personales que trata él (ver «Lo que tiene el desarrollador»). Los que guardan Google Play y Google Play Juegos los trata Google, según su propia política de privacidad: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.</p>
-<p><em>English below — <a href="#privacy-policy--iron-soul-tower-defense">see the English version</a>.</em></p>
 <h2 id="en-resumen">En resumen</h2>
 <ul><li><strong>El juego no envía datos tuyos al desarrollador.</strong> No tiene cuentas propias, ni publicidad, ni seguimiento, ni analítica propia, ni servidores del desarrollador. Lo único que puede tener el desarrollador es la información de tu pedido que le da Google Play, tus reseñas en Google Play y los correos que le escribas.</li><li><strong>Tu partida se guarda en tu dispositivo.</strong> Si entras en Google Play Juegos, tus logros y una copia de tu progreso se guardan también en tu cuenta de Google, a cargo de Google.</li><li><strong>El juego no se conecta a internet por su cuenta.</strong> Lo que sale del dispositivo lo envían los servicios de Google Play, como se explica abajo.</li></ul>
 <h2 id="qué-guarda-el-juego-en-tu-dispositivo">Qué guarda el juego en tu dispositivo</h2>
@@ -61,43 +154,8 @@ code{font-size:.9em}
 <h2 id="cambios">Cambios</h2>
 <p>Si esta política cambia, la nueva versión se publicará en esta misma dirección con una fecha nueva arriba.</p>
 <h2 id="contacto">Contacto</h2>
-<p>Dudas sobre esta política o sobre tus datos: <strong>atrio.homelab.app@proton.me</strong></p>
-<hr>
-<h1 id="privacy-policy--iron-soul-tower-defense">Privacy Policy — IRON SOUL: Tower Defense</h1>
-<p><strong>Last updated: 20 December 2026</strong></p>
-<p>This policy applies to the Android game <strong>IRON SOUL: Tower Defense</strong> ("the game"), published on Google Play by <strong>C. Castro</strong> ("the developer"), based in Spain. The developer is the controller of the personal data the developer handles (see "What the developer holds"). Data held by Google Play and Google Play Games is handled by Google under its own privacy policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.</p>
-<h2 id="in-short">In short</h2>
-<ul><li><strong>The game sends no data about you to the developer.</strong> It has no accounts of its own, no advertising, no tracking, no analytics of its own and no servers belonging to the developer. The only data the developer may hold is the order information Google Play provides, your reviews on Google Play and any emails you send.</li><li><strong>Your game is saved on your device.</strong> If you sign in to Google Play Games, your achievements and a copy of your progress are also saved in your Google account, by Google.</li><li><strong>The game does not connect to the internet on its own.</strong> What leaves your device is sent by Google Play services, as explained below.</li></ul>
-<h2 id="what-the-game-stores-on-your-device">What the game stores on your device</h2>
-<ul><li>Your game in progress.</li><li>Your progress: the upgrade tree, what you have unlocked, gold, achievements earned and game statistics such as kills and time played.</li><li>Your settings (language, sound and graphics) and what you have already seen of the tutorial and notices.</li></ul>
-<p>Everything is stored in the game's private storage, which no other app can read. Uninstalling the game, or clearing its data in Android's settings, deletes it.</p>
-<p><strong>Android backup.</strong> If backup with Google is on, Android may include this game data in it and transfer it to a new phone. Google keeps only the latest backup of each device and deletes it on its own when a device stops being used. You can turn it off in your device settings and delete it from Google Drive or Google One.</p>
-<h2 id="google-play-games">Google Play Games</h2>
-<p>You don't need it to play. The game uses it for achievements and to keep a copy of your progress in the cloud. If you have a Play Games profile, Google signs you in automatically when the game opens. If you don't, Google may offer to create one when it opens; you can decline and sign in later from <strong>SETTINGS &gt; MORE &gt; GOOGLE PLAY</strong>. Without signing in, the game works the same and your achievements wait on the device until you sign in.</p>
-<p>While you are signed in:</p>
-<ul><li>The game reads your Play Games <strong>player name</strong> to show it in the settings. It does not store it or send it anywhere.</li><li>The <strong>achievements</strong> you earn are sent to Google Play Games.</li><li>A <strong>copy of your progress</strong> (the game in progress and the progress described above; not the settings) is saved as a Play Games saved game in your Google account, so you can carry on on another device or after reinstalling.</li></ul>
-<p>The Google Play Games library included in the game also sends Google usage and diagnostic data about that service, to keep it running and improve it.</p>
-<p>The developer <strong>does not receive</strong> your email or that copy, and has no access to your account. In the Google Play Console the developer only sees aggregate statistics, such as how many players have earned each achievement.</p>
-<p>You can delete this game's Play Games data in the Google Play Store app (Play Games profile &gt; Privacy &amp; settings) or at <a href="https://play.google.com/games/profile">https://play.google.com/games/profile</a>, under "Delete individual game data". This deletes your achievements and the cloud copy of your progress; the data on your device stays. If you keep playing while signed in, the game will save your progress there again.</p>
-<h2 id="what-goes-through-google-play">What goes through Google Play</h2>
-<ul><li><strong>Purchase.</strong> The game is bought on Google Play, which handles the payment. The developer never sees your payment details. Google provides the developer with the order information it makes available to developers (for example the order number and date, the price, the country and region, sometimes the city or postal code, and the device model used for the purchase).</li><li><strong>Reviews.</strong> If you write a review on Google Play, the developer sees it in the Console with your public name and technical details (device model, Android and game version) and can reply there.</li><li><strong>Update notice.</strong> The game asks the Google Play Store app on your device whether a new version is available, so it can tell you. To answer, Google Play uses technical data such as the game and device version. If you accept, Google Play downloads and installs it.</li><li><strong>Crashes.</strong> If you have chosen in Android to share usage and diagnostics data with Google, Google may show the developer, in the Google Play Console, the game's crashes and freezes, with technical details (the error trace, game version, device model, Android version and country), but not your name or account. They are used only to fix bugs.</li></ul>
-<h2 id="permissions">Permissions</h2>
-<p>The game <strong>asks for no permission</strong> you would have to grant: no location, contacts, camera, microphone or access to your files. It does not use the advertising ID.</p>
-<h2 id="what-the-developer-holds">What the developer holds</h2>
-<div class="tabla"><table><thead><tr><th>What</th><th>Why, and on what legal basis</th><th>How long</th></tr></thead><tbody><tr><td>Order information provided by Google Play</td><td>Accounting, taxes and refunds (legal obligation and the purchase contract: Art. 6(1)(c) and 6(1)(b) GDPR)</td><td>As long as tax and commercial law require</td></tr><tr><td>Reviews you write on Google Play</td><td>Reading and answering them (legitimate interest in supporting players: Art. 6(1)(f))</td><td>While they remain published on Google Play</td></tr><tr><td>Emails you send</td><td>Answering you (legitimate interest in answering you: Art. 6(1)(f))</td><td>As long as needed to answer you</td></tr></tbody></table></div>
-<p>They are not disclosed to anyone except where required by law (for example, to the Spanish Tax Agency). Emails are stored with Proton (Switzerland, covered by an EU adequacy decision).</p>
-<h2 id="security">Security</h2>
-<p>What the game saves stays in its private storage on your device. What leaves your device is sent by Google Play services over encrypted connections. The developer has no servers or databases holding player data: order information and reviews are only accessed in the Google Play Console, which requires two-step verification, and emails are kept in a Proton mailbox.</p>
-<h2 id="how-long-data-is-kept-and-how-to-delete-it">How long data is kept, and how to delete it</h2>
-<ul><li><strong>On your device:</strong> until you uninstall the game or clear its data (Android settings &gt; Apps &gt; Iron Soul &gt; Storage &gt; Clear data).</li><li><strong>In Google Play Games:</strong> until you delete it (see "Google Play Games") or delete your Play Games profile.</li><li><strong>In Android backup:</strong> Google keeps only the latest backup of each device and deletes it on its own when the device stops being used; you can also delete it yourself from Google Drive or Google One.</li><li><strong>What the developer holds:</strong> as stated in the table above.</li></ul>
-<h2 id="children">Children</h2>
-<p>The game is not directed at children under 13 and does not ask anyone for their age or personal data.</p>
-<h2 id="your-rights">Your rights</h2>
-<p>You can ask the developer for access to, correction, deletion or portability of any data about you that the developer holds (in practice, the information of an order, a review or an email you have sent), and you can object to or restrict its processing, by writing to the contact address. You can also complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">https://www.aepd.es</a>). Data held by Google is managed with Google, from your account.</p>
-<h2 id="changes">Changes</h2>
-<p>If this policy changes, the new version will be published at this same address with a new date at the top.</p>
-<h2 id="contact">Contact</h2>
-<p>Questions about this policy or your data: <strong>atrio.homelab.app@proton.me</strong></p>
+<p>Dudas sobre esta política o sobre tus datos: <a href="mailto:atrio.homelab.app@proton.me">atrio.homelab.app@proton.me</a></p>
+</div>
 </main>
 </body>
 </html>
