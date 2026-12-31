@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Soul: Tower Defense</title>
+<meta name="description" content="Build, automate and hold out: a whole army against the last bastion">
+<meta name="theme-color" content="#0a0c10">
+<meta property="og:title" content="Iron Soul: Tower Defense">
+<meta property="og:description" content="Build, automate and hold out: a whole army against the last bastion">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ccastro-design.github.io/iron-soul/">
+<meta property="og:image" content="https://ccastro-design.github.io/iron-soul/imagenes/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagenes/icono.png">
+<style>
+@font-face{font-family:Rotulos;src:url(letra.ttf);font-display:swap}
+:root{color-scheme:dark;--ancho:1440px;--placa:linear-gradient(#1c2530,#0c1016 70%,#080b0f)}
+*{box-sizing:border-box;min-width:0}
+html{background:#0a0c10;-webkit-text-size-adjust:100%}
+body{margin:0;color:#d3dae1;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+header{position:absolute;z-index:1;top:0;width:100%;padding-inline:max(3vw,8px);display:flex;justify-content:space-between}
+header>*{margin:0;background:#0a0c10d0}
+header>p{padding:10px 14px}
+.portada{position:relative;margin:0}
+.portada img{height:min(61.9vw,max(80vh,620px));object-fit:cover;object-position:50% 12%}
+.portada::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#0a0c10)}
+h2,.boton{margin:0;color:#f3ead9;font:400 clamp(24px,2.5vw,34px)/1.15 Rotulos,Impact,sans-serif;letter-spacing:.05em;-webkit-text-stroke:.01em;text-shadow:0 .05em 0 #000;text-wrap:balance}
+.va{margin-left:-.2em}.v{margin-left:-.07em}
+.junto{white-space:nowrap}
+section,footer{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+section>*,footer>*{max-width:var(--ancho);margin-inline:auto}
+.entrada{position:relative;padding-top:0;margin-top:-9vw;text-align:center}
+.frase{font-size:clamp(24px,3.4vw,50px)}
+.frase>span{display:block;margin-top:.25em}
+.frase>span:first-child{font-size:1.55em}
+.entrada .boton{margin-top:20px}
+.entrada p{max-width:62ch;margin-block:28px 0;text-wrap:balance}
+.boton{display:inline-block;padding:14px 34px 16px;font-size:24px;text-decoration:none;background:linear-gradient(#4a86c5,#2a5f9e 45%,#1c4678);border:1px solid #8fc0f0;outline:4px solid #161d26;box-shadow:inset 0 1px 0 #b9dcff80,0 8px 24px #000}
+.boton:hover{background:linear-gradient(#5b98d8,#346db0 45%,#235389)}
+a:focus-visible{outline:3px solid #7db8ff;outline-offset:4px}
+ul{list-style:none;margin-block:18px 0;padding:0}
+li{position:relative;margin-top:12px;padding-left:22px}
+li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;background:#2f8bff;box-shadow:0 0 10px #2f8bff}
+.par{display:grid;gap:clamp(20px,4vw,56px);align-items:center;padding-inline:max(5vw,16px,(100vw - var(--ancho))/2)}
+.par>*{max-width:none;margin:0}
+.par p{margin:14px 0 0}
+.par:nth-of-type(even){background:#10151c}
+.vuelta+.fila{padding-top:0}
+.fila h2{text-align:center}
+.fila small{display:block;margin-top:8px;color:#a9b8c8;font-size:.62em}
+.dos,.tres{display:grid;gap:16px;margin-top:28px}
+.columnas{display:grid;gap:4px 16px}
+.enemigos{background:linear-gradient(#0a0c10,#2a0f06 18%,#2a0f06 82%,#0a0c10)}
+.enemigos li::before{background:#ff6a2a;box-shadow:0 0 10px #ff6a2a}
+.sin h2{display:grid;gap:16px}
+.sin h2>span{display:grid;place-content:center;min-height:92px;padding:12px 16px 16px;background:var(--placa);border-top:3px solid #2f8bff}
+.final{display:grid;gap:4px clamp(20px,4vw,56px)}
+.final p{margin:30px 0 0}
+.cierre{position:relative;padding:0;text-align:center}
+.cierre picture{max-width:none}
+.cierre img{height:max(34vw,240px);object-fit:cover;object-position:50% 100%}
+.cierre picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a0c10,transparent 40%,transparent 60%,#06080b)}
+.cierre .boton{position:absolute;left:50%;bottom:16%;transform:translateX(-50%)}
+footer{display:flex;flex-wrap:wrap;gap:8px 48px;justify-content:space-between;padding-inline:max(5vw,16px,(100vw - var(--ancho))/2);background:#06080b;font-size:16px}
+footer>*{margin:0}
+footer a{color:#8fc4ff}
+@media(max-width:700px){header{position:static;padding-inline:4px;background:linear-gradient(#1c2530,#0c1016)}header>*{background:none}header>p{padding-inline:12px 0}.portada img{height:auto}.entrada{margin-top:-16vw}}
+@media(min-width:600px){.tres,.columnas{grid-template-columns:1fr 1fr}.tres>:first-child{grid-column:span 2}}
+@media(min-width:800px){.dos,.final{grid-template-columns:1fr 1fr}.sin h2{grid-template-columns:repeat(3,1fr)}.columnas li{padding-right:16px}}
+@media(min-width:600px) and (max-width:999px){.par h2,.fila:not(.sin) h2{font-size:32px}.columnas>:first-child{order:1}}
+@media(min-width:1000px){.par{grid-template-columns:1fr 1fr}.vuelta>img{order:1}.tres,.columnas{grid-template-columns:repeat(3,1fr)}.tres>:first-child{grid-column:auto}
+.entrada{--f:clamp(24px,min(3.4vw,5.6vh),64px);display:flex;flex-direction:column;align-items:center;margin-top:calc(var(--f)*-2.4)}.frase{font-size:var(--f)}}
+@media(min-width:1000px) and (max-height:760px){.entrada{--f:clamp(20px,min((90vw - 450px)/23.6,5.6vh),64px);display:grid;grid-template-columns:1fr auto 1fr;margin-top:calc(80vh - 636px)}.frase{grid-column:2}.entrada .boton{margin:0;justify-self:end}.entrada p{grid-column:1/-1}}
+html[data-idioma=en] [data-de=es],html[data-idioma=es] [data-de=en]{display:none}
+html[data-idioma] [data-de]{scroll-margin-top:200vh}
+.idiomas{display:flex;gap:4px}
+.idiomas a{padding:10px 12px;color:#f3ead9;text-decoration:none;border-bottom:3px solid transparent}
+.idiomas a:hover{border-color:#5b6b7c}
+.idiomas a[aria-current]{border-color:#2f8bff}
+</style>
+<script>
+{
+  const raiz = document.documentElement, titulos = {"en":"Iron Soul: Tower Defense","es":"Iron Soul: Tower Defense"}, anclas = {"en":[],"es":[]};
+  const idiomas = Object.keys(titulos);
+  const ancla = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+  const delNavegador = (navigator.languages || [navigator.language || '']).map(l => l.split('-')[0]).find(l => idiomas.includes(l)) || 'en';
+  const poner = i => {
+    raiz.lang = raiz.dataset.idioma = i;
+    document.title = titulos[i];
+    for (const a of document.querySelectorAll('[data-a]')) a.dataset.a === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    // La otra página abre en este idioma. Si es el que saldría solo, su dirección se queda limpia.
+    for (const a of document.querySelectorAll('[data-otra]')) a.hash = i === delNavegador ? '' : i;
+  };
+  const irAlApartado = () => {
+    const n = Math.max(anclas.en.indexOf(ancla()), anclas.es.indexOf(ancla()));
+    if (n >= 0) document.getElementById(anclas[raiz.lang][n]).scrollIntoView();
+  };
+  // Al cambiar se sigue leyendo por el mismo apartado, a la misma altura de la pantalla.
+  const cambiar = i => {
+    const titulares = () => [...document.querySelectorAll('#' + raiz.lang + ' h1,#' + raiz.lang + ' h2')];
+    const n = titulares().filter(t => t.getBoundingClientRect().top < 200).length - 1;
+    const alto = n < 0 ? 0 : titulares()[n].getBoundingClientRect().top;
+    poner(i);
+    if (n >= 0) scrollBy(0, titulares()[n].getBoundingClientRect().top - alto);
+    history.replaceState({ idioma: i }, '', '#' + (n > 0 && anclas[i][n] || i));
+  };
+  poner(idiomas.includes(ancla()) ? ancla() : history.state && history.state.idioma || delNavegador);
+  addEventListener('DOMContentLoaded', () => {
+    poner(raiz.lang);
+    if (!anclas[raiz.lang].includes(ancla())) irAlApartado();
+  });
+  addEventListener('hashchange', () => { if (idiomas.includes(ancla())) poner(ancla()); irAlApartado(); });
+  addEventListener('click', e => {
+    const a = e.target.closest('[data-a]');
+    if (!a) return;
+    e.preventDefault();
+    if (a.dataset.a !== raiz.lang) cambiar(a.dataset.a);
+  });
+}
+</script>
+</head>
+<body>
+<header>
+<p lang="en" data-de="en">Android game</p>
+<p lang="es" data-de="es">Juego para Android</p>
+<nav class="idiomas" aria-label="Language / Idioma"><a href="#en" lang="en" hreflang="en" data-a="en">English</a><a href="#es" lang="es" hreflang="es" data-a="es">Español</a></nav>
+</header>
+<main>
+<h1 class="portada"><picture><source media="(max-width:700px)" srcset="imagenes/portada-movil.webp" width="941" height="941"><img src="imagenes/portada.webp" width="1520" height="941" fetchpriority="high" alt="Iron Soul: Tower Defense"></picture></h1>
+<div id="en" lang="en" data-de="en">
+<section class="entrada">
+<h2 class="frase"><span>THERE IS ONLY ONE GATE.</span> <span>AND A W<span class="v">H</span>OLE ARMY IS COMING FOR IT.</span></h2>
+<a class="boton" href="https://www.youtube.com/watch?v=vS5orK4UQtE">TRAILER</a>
+<p>Iron Soul is an isometric military <span class="junto">sci-fi</span> tower defense game. You defend a walled base with a single way in. As long as the gate holds, you are still standing. If it falls and a single enemy gets through, you have lost.</p>
+</section>
+<section class="par">
+<img src="imagenes/en-automatiza.webp" width="1280" height="720" loading="lazy" alt="AUTOMATE">
+<div><h2>EV<span class="v">E</span>RY SHOT HAS TO BE MADE</h2><p>Placing towers is not enough here: you have to feed them.</p><ul><li>The extractor mines the ore. Conveyor belts carry it to your towers along the route you lay out.</li><li>Each tower turns it into basic ammo. The factory makes better ammo: more damage and more penetration.</li></ul></div>
+</section>
+<section class="par vuelta">
+<img src="imagenes/en-construye.webp" width="1280" height="720" loading="lazy" alt="BUILD">
+<div><h2>THE W<span class="v">A</span>LL AND THE FRONT LINE</h2><ul><li>Towers inside the wall: gatling, <span class="junto">mini-gatling</span>, laser, gauss, missiles, artillery, incendiary artillery and <span class="junto">mini-BFT</span>.</li><li>Bunkers out front, manned by riflemen, rocketeers, flamethrowers, drone operators and engineers.</li></ul></div>
+</section>
+<section class="fila">
+<h2>UNLOCK SPECIAL ATTACKS <small>W<span class="v">H</span>EN THE W<span class="v">A</span>LL IS NOT ENOUGH, YOU TAKE AIM</small></h2>
+<div class="tres"><img src="imagenes/en-orbital.webp" width="1280" height="720" loading="lazy" alt="UNLEASH THE ORBITAL STRIKE"><img src="imagenes/en-bombardea.webp" width="1280" height="720" loading="lazy" alt="BOMB THE CONVOY"><img src="imagenes/en-escudo.webp" width="1280" height="720" loading="lazy" alt="RAISE THE SHIELD"></div>
+<ul class="columnas"><li>Orbital strike</li><li>Air strike</li><li>Energy shield</li><li><span class="junto">Anti-tank</span> mines</li><li>Artillery strike</li><li>BFT: the biggest tower. As for the F, use your imagination</li></ul>
+</section>
+<section class="fila enemigos">
+<h2>W<span class="v">H</span>AT IS COMING FOR YOU</h2>
+<div class="dos"><div><img src="imagenes/en-llegan.webp" width="1280" height="720" loading="lazy" alt="THEY COME BY THE HUNDREDS"><ul><li>Infantry, tanks, vans, amphibians, kamikazes, robots, artillery and fighters.</li></ul></div><div><img src="imagenes/en-jefes.webp" width="1280" height="720" loading="lazy" alt="16 BOSSES"><ul><li>16 named bosses. Face them one by one and in groups, each with unique mechanics. And once you have beaten all the others, face the final boss.</li><li>Unlock the bosses from the armory when you are ready. You will have time to prepare. Or to tremble.</li></ul></div></div>
+</section>
+<section class="par">
+<img src="imagenes/en-mejora.webp" width="1280" height="720" loading="lazy" alt="UPGRADE">
+<div><h2>LOSING IS NOT STARTING OV<span class="v">E</span>R</h2><ul><li>After each wave you pick an upgrade card.</li><li>If you lose, you keep your coins: spend them in the armory's tree on permanent upgrades for towers, soldiers, powers and bosses.</li><li>Beat the final boss and you can keep going: endless waves, tougher every time.</li></ul></div>
+</section>
+<section class="fila sin">
+<h2><span><span>NO ADS</span></span> <span><span>NO <span class="junto">IN-APP</span> PURCHASES</span></span> <span><span>NO CONNECTION NEEDED</span></span></h2>
+<div class="final"><ul><li>33 achievements and cloud save with Google Play Games.</li><li>Jukebox with 14 songs; eight are unlocked by playing.</li><li>Ten languages: English, Spanish, Brazilian Portuguese, German, French, Russian, Ukrainian, Simplified Chinese, Japanese and Korean.</li></ul><p><strong>Google Play Games.</strong> You don't need it to play. The game uses it for achievements and to keep a copy of your progress in the cloud. The game reads your Play Games player name to show it in the settings. It does not store it or send it anywhere.</p></div>
+</section>
+<section class="cierre">
+<picture><source media="(max-width:700px)" srcset="imagenes/portada-movil.webp" width="941" height="941"><img src="imagenes/portada.webp" width="1520" height="941" loading="lazy" alt=""></picture>
+<a class="boton" href="https://www.youtube.com/watch?v=vS5orK4UQtE">TRAILER</a>
+</section>
+<footer>
+<p>Iron Soul: Tower Defense<br>C. Castro</p>
+<p><a href="privacidad/" data-otra>Privacy policy</a><br><a href="mailto:atrio.homelab.app@proton.me">atrio.homelab.app@proton.me</a></p>
+</footer>
+</div>
+<div id="es" lang="es" data-de="es">
+<section class="entrada">
+<h2 class="frase"><span>SÓLO HAY UNA PUERTA.</span> <span>Y UN EJÉRCITO ENTERO V<span class="v">I</span>ENE A POR ELLA.</span></h2>
+<a class="boton" href="https://www.youtube.com/watch?v=Pzvsg5hqfGs">TRÁILER</a>
+<p>Iron Soul es un tower defense isométrico, militar y de ciencia ficción. Defiendes un complejo amurallado con una única entrada. Mientras la puerta aguante, sigues en pie. Si cae y la cruza un solo enemigo, has perdido.</p>
+</section>
+<section class="par">
+<img src="imagenes/es-automatiza.webp" width="1280" height="720" loading="lazy" alt="AUTOMATIZA">
+<div><h2>CADA DISPARO HAY QUE FABRICARLO</h2><p>Aquí no basta con colocar torres: hay que alimentarlas.</p><ul><li>El extractor saca el mineral. Las cintas transportadoras lo llevan a las torres por el recorrido que tú traces.</li><li>Cada torre hace con él su munición básica. La fábrica produce munición mejor: más daño y más penetración.</li></ul></div>
+</section>
+<section class="par vuelta">
+<img src="imagenes/es-construye.webp" width="1280" height="720" loading="lazy" alt="CONSTRUYE">
+<div><h2>MURALLA Y PRIMERA LÍNEA</h2><ul><li>Torres dentro de la muralla: gatling, <span class="junto">mini-gatling</span>, láser, gauss, misiles, artillería, artillería incendiaria y <span class="junto">mini-BFT</span>.</li><li>Búnkeres delante, con fusileros, lanzamisiles, lanzallamas, operadores de dron e ingenieros.</li></ul></div>
+</section>
+<section class="fila">
+<h2>DESBLOQUEA ATAQUES ESPECIALES <small>CUANDO LA MURALLA NO BASTA, APUNTAS TÚ</small></h2>
+<div class="tres"><img src="imagenes/es-orbital.webp" width="1280" height="720" loading="lazy" alt="DESATA EL ATAQUE ORBITAL"><img src="imagenes/es-bombardea.webp" width="1280" height="720" loading="lazy" alt="BOMBARDEA EL CONVOY"><img src="imagenes/es-escudo.webp" width="1280" height="720" loading="lazy" alt="LEVANTA EL ESCUDO"></div>
+<ul class="columnas"><li>Ataque orbital</li><li>Ataque aéreo</li><li>Escudo de energía</li><li>Minas anticarro</li><li>Ataque de artillería</li><li>BFT: la torre más grande. La F, imagínatela</li></ul>
+</section>
+<section class="fila enemigos">
+<h2>LO QUE SE TE V<span class="v">I</span>ENE ENCIMA</h2>
+<div class="dos"><div><img src="imagenes/es-llegan.webp" width="1280" height="720" loading="lazy" alt="LLEGAN A CIENTOS"><ul><li>Infantería, tanques, furgones, anfibios, kamikazes, robots, artillería y cazas.</li></ul></div><div><img src="imagenes/es-jefes.webp" width="1280" height="720" loading="lazy" alt="16 JEFES"><ul><li>16 jefes con nombre propio. Enfréntalos por separado y en grupo, con mecánicas únicas. Y cuando acabes con todos los demás, enfréntate al jefe final.</li><li>Desbloquea los jefes cuando estés preparado desde la armería. Tendrás tiempo para prepararte. O para temblar.</li></ul></div></div>
+</section>
+<section class="par">
+<img src="imagenes/es-mejora.webp" width="1280" height="720" loading="lazy" alt="MEJORA">
+<div><h2>PERDER NO ES EMPEZAR DE CERO</h2><ul><li>Tras cada oleada eliges una carta de mejora.</li><li>Si pierdes, conservas las monedas: se gastan en un árbol de la armería con mejoras permanentes de torres, soldados, poderes y jefes.</li><li>Al vencer al jefe final puedes seguir: oleadas sin fin, cada vez más duras.</li></ul></div>
+</section>
+<section class="fila sin">
+<h2><span><span>SIN ANUNCIOS</span></span> <span><span>SIN COMPRAS DENTRO DEL JUEGO</span></span> <span><span>SIN CONEXIÓN</span></span></h2>
+<div class="final"><ul><li>33 logros y copia en la nube con Google Play Juegos.</li><li>Jukebox con 14 canciones; ocho se desbloquean jugando.</li><li>Diez idiomas: español, inglés, portugués de Brasil, alemán, francés, ruso, ucraniano, chino simplificado, japonés y coreano.</li></ul><p><strong>Google Play Juegos.</strong> No hace falta para jugar. El juego lo usa para los logros y para guardar una copia de tu progreso en la nube. El juego lee tu nombre de jugador de Play Juegos para enseñarlo en los ajustes. No lo guarda ni lo envía a ningún sitio.</p></div>
+</section>
+<section class="cierre">
+<picture><source media="(max-width:700px)" srcset="imagenes/portada-movil.webp" width="941" height="941"><img src="imagenes/portada.webp" width="1520" height="941" loading="lazy" alt=""></picture>
+<a class="boton" href="https://www.youtube.com/watch?v=Pzvsg5hqfGs">TRÁILER</a>
+</section>
+<footer>
+<p>Iron Soul: Tower Defense<br>C. Castro</p>
+<p><a href="privacidad/" data-otra>Política de privacidad</a><br><a href="mailto:atrio.homelab.app@proton.me">atrio.homelab.app@proton.me</a></p>
+</footer>
+</div>
+</main>
+</body>
+</html>
