@@ -132,7 +132,7 @@ html[data-idioma] [data-de]{scroll-margin-top:200vh}
 <div id="en" lang="en" data-de="en">
 <section class="entrada">
 <h2 class="frase"><span>THERE IS ONLY ONE GATE.</span> <span>AND A W<span class="v">H</span>OLE ARMY IS COMING FOR IT.</span></h2>
-<a class="boton" href="https://www.youtube.com/watch?v=vS5orK4UQtE">TRAILER</a>
+<a class="boton" href="https://www.youtube.com/watch?v=r1Hq-jCC6JY">TRAILER</a>
 <p>Iron Soul is an isometric military <span class="junto">sci-fi</span> tower defense game. You defend a walled base with a single way in. As long as the gate holds, you are still standing. If it falls and a single enemy gets through, you have lost.</p>
 </section>
 <section class="par">
@@ -162,7 +162,7 @@ html[data-idioma] [data-de]{scroll-margin-top:200vh}
 </section>
 <section class="cierre">
 <picture><source media="(max-width:700px)" srcset="imagenes/portada-movil.webp" width="941" height="941"><img src="imagenes/portada.webp" width="1520" height="941" loading="lazy" alt=""></picture>
-<a class="boton" href="https://www.youtube.com/watch?v=vS5orK4UQtE">TRAILER</a>
+<a class="boton" href="https://www.youtube.com/watch?v=r1Hq-jCC6JY">TRAILER</a>
 </section>
 <footer>
 <p>Iron Soul: Tower Defense<br>C. Castro</p>
@@ -172,7 +172,7 @@ html[data-idioma] [data-de]{scroll-margin-top:200vh}
 <div id="es" lang="es" data-de="es">
 <section class="entrada">
 <h2 class="frase"><span>SÓLO HAY UNA PUERTA.</span> <span>Y UN EJÉRCITO ENTERO V<span class="v">I</span>ENE A POR ELLA.</span></h2>
-<a class="boton" href="https://www.youtube.com/watch?v=Pzvsg5hqfGs">TRÁILER</a>
+<a class="boton" href="https://www.youtube.com/watch?v=Ddw5hbpuAFI">TRÁILER</a>
 <p>Iron Soul es un tower defense isométrico, militar y de ciencia ficción. Defiendes un complejo amurallado con una única entrada. Mientras la puerta aguante, sigues en pie. Si cae y la cruza un solo enemigo, has perdido.</p>
 </section>
 <section class="par">
@@ -202,7 +202,7 @@ html[data-idioma] [data-de]{scroll-margin-top:200vh}
 </section>
 <section class="cierre">
 <picture><source media="(max-width:700px)" srcset="imagenes/portada-movil.webp" width="941" height="941"><img src="imagenes/portada.webp" width="1520" height="941" loading="lazy" alt=""></picture>
-<a class="boton" href="https://www.youtube.com/watch?v=Pzvsg5hqfGs">TRÁILER</a>
+<a class="boton" href="https://www.youtube.com/watch?v=Ddw5hbpuAFI">TRÁILER</a>
 </section>
 <footer>
 <p>Iron Soul: Tower Defense<br>C. Castro</p>
@@ -210,5 +210,13 @@ html[data-idioma] [data-de]{scroll-margin-top:200vh}
 </footer>
 </div>
 </main>
+<script>
+{
+  // La página está en dos idiomas y el tráiler en diez: a quien la ve en uno que no es el suyo, el botón le abre el suyo.
+  const trailer = {"en":"r1Hq-jCC6JY","es":"Ddw5hbpuAFI","pt":"4PdXHK3zfeE","de":"wQE9MkoRUwk","fr":"aR_xzpFv1wY","ru":"gF8TFNqhjZk","uk":"a4Yftyh8AqY","zh":"RY_DjS2H5A0","ja":"0VLv09vjmdk","ko":"wr3-B9zkQ6c"};
+  const suyo = (navigator.languages || [navigator.language || '']).map(l => l.split('-')[0]).find(l => Object.keys(trailer).includes(l));
+  if (suyo && !document.getElementById(suyo)) for (const a of document.querySelectorAll('.boton')) a.search = '?v=' + trailer[suyo];
+}
+</script>
 </body>
 </html>
